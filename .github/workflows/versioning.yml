@@ -2,6 +2,10 @@ name: versioning
 
 on:
   workflow_call:
+    inputs:
+      runs-on:
+        type: string
+        default: ubuntu-latest
     outputs:
       version:
         description: the computed version
@@ -12,7 +16,7 @@ on:
 
 jobs:
   versioning:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runs-on }}
 
     outputs:
       version: ${{ steps.versioning.outputs.version }}
